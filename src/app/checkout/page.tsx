@@ -15,7 +15,7 @@ export const metadata = { title: "Checkout" };
 
 export default function CheckoutPage(props: PageProps<"/checkout">) {
   return (
-    <Suspense fallback={<div className="mx-auto min-h-96 max-w-6xl rounded-tile bg-card-muted px-4 py-10" aria-hidden />}>
+    <Suspense fallback={<div className="w-full min-h-96 rounded-tile bg-card-muted px-4 py-10" aria-hidden />}>
       <CheckoutBody searchParams={props.searchParams} />
     </Suspense>
   );
@@ -27,7 +27,7 @@ async function CheckoutBody({ searchParams }: { searchParams: PageProps<"/checko
   const initialStep = Number.isFinite(raw) ? Math.min(4, Math.max(1, Math.floor(raw))) : 1;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-10 pt-6 md:pt-10">
       <h1 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
         Checkout
       </h1>
@@ -36,14 +36,14 @@ async function CheckoutBody({ searchParams }: { searchParams: PageProps<"/checko
         cart stays safe if you leave.
       </p>
 
-      <div className="mt-6 grid gap-3 md:gap-4 lg:grid-cols-12">
+      <div className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* Wizard */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-8 xl:col-span-9">
           <ChCheckoutWizard initialStep={initialStep} />
         </div>
 
         {/* Summary rail */}
-        <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-4 lg:h-fit">
+        <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-4 xl:col-span-3 lg:h-fit">
           <ChOrderSummary />
           <Tile tint="sage" className="p-5">
             <p className="mb-1 flex items-center gap-2 text-sm font-semibold text-ink">

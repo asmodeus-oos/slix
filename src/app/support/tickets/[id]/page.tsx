@@ -31,7 +31,7 @@ export default async function TicketThreadPage(props: PageProps<"/support/ticket
   const isKnown = resolved === SP_TICKET.id;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       {/* Ticket header */}
       <Tile tint="card" className="bento-in p-7 md:p-8" style={{ "--i": 0 } as React.CSSProperties}>
         <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-2xs text-ink-faint">

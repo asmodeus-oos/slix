@@ -21,7 +21,7 @@ const PARTNERS: { name: string; role: string; channels: string; note: string }[]
 
 export default function AuthenticityPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfPageHero
         eyebrow="Trust"
         badge={{ tone: "ok", label: "Licensed rails only" }}

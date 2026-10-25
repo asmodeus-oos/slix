@@ -83,7 +83,7 @@ export default function HomePage() {
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-3 sm:px-6 lg:px-8 xl:px-10 2xl:px-12 pb-8 pt-4 md:pt-6">
       <h1 className="sr-only">Slix — instant game top-ups, gift cards and credits</h1>
 
       <div className="grid gap-3 md:grid-cols-12 md:gap-4">

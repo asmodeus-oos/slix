@@ -28,7 +28,7 @@ async function StreamingBody() {
           body="Coin and diamond vaults restock continuously — check back shortly."
         />
       ) : (
-        <ul className="grid gap-3 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4">
           {apps.map((p) => (
             <li key={p.item.slug}>
               <SfStreamingCard summary={p} />
@@ -68,7 +68,7 @@ async function StreamingBody() {
 
 export default function StreamingAppsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfPageHero
         eyebrow="Streaming & social"
         badge={{ tone: "ok", label: "No logins, ever" }}

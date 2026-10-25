@@ -77,7 +77,7 @@ export default function OAuthCallbackPage({
   searchParams: Promise<{ status?: string; intent?: string }>;
 }) {
   return (
-    <AuthShellLayout className="max-w-6xl">
+    <AuthShellLayout className="w-full">
       <div className="grid gap-3 md:grid-cols-12 md:gap-4">
         <Tile
           tint="card"

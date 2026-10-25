@@ -183,7 +183,7 @@ async function CatalogBody({ searchParams }: { searchParams: Promise<SP> }) {
               <p className="tnum mb-3 text-xs text-ink-faint" aria-live="polite">
                 Showing {list.length} of {all.length} supported games
               </p>
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
                 {list.map((p) => (
                   <li key={p.item.slug}>
                     <SfProductCard
@@ -233,7 +233,7 @@ export default function GamesPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfPageHero
         eyebrow="Catalog"
         badge={{ tone: "ok", label: "All titles official-source" }}

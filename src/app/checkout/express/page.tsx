@@ -18,7 +18,7 @@ export default function ExpressCheckoutPage() {
   const priceCents = item?.priceCents ?? 99;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-10 pt-6 md:pt-10">
       <h1 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
         Express checkout
       </h1>

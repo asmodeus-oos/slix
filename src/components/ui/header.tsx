@@ -13,9 +13,9 @@ const NAV = [
 
 export function StoreHeader() {
   return (
-    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
-      {/* Floating Pill Navbar matching KVIST */}
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-line/60 bg-card/85 pl-4 pr-2 shadow-tile backdrop-blur-lg sm:pl-5 sm:pr-2.5">
+    <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-6 lg:px-8 xl:px-10">
+      {/* Full-screen floating pill navbar */}
+      <div className="flex h-16 w-full items-center justify-between rounded-full border border-line/60 bg-card/85 px-4 shadow-tile backdrop-blur-lg sm:px-6">
         {/* Brand Monogram */}
         <Link
           href="/"

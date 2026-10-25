@@ -29,7 +29,7 @@ export default async function KbArticlePage(props: PageProps<"/kb/[slug]/[articl
   const games = featuredGames().slice(0, 2);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <div className="grid gap-3 md:grid-cols-12 md:gap-4">
         {/* Article body */}
         <Tile tint="card" as="article" className="bento-in p-7 md:col-span-8 md:p-9" style={{ "--i": 0 } as React.CSSProperties}>

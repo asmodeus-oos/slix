@@ -17,7 +17,7 @@ export const metadata = { title: "Cart" };
 
 export default function CartPage(props: PageProps<"/cart">) {
   return (
-    <Suspense fallback={<div className="mx-auto min-h-64 max-w-6xl rounded-tile bg-card-muted px-4 py-10" aria-hidden />}>
+    <Suspense fallback={<div className="w-full min-h-64 rounded-tile bg-card-muted px-4 py-10" aria-hidden />}>
       <CartBody searchParams={props.searchParams} />
     </Suspense>
   );
@@ -28,7 +28,7 @@ async function CartBody({ searchParams }: { searchParams: PageProps<"/cart">["se
   const drawerOpen = sp?.drawer === "cart";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-10 pt-6 md:pt-10">
       <h1 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
         Your cart
       </h1>
@@ -37,9 +37,9 @@ async function CartBody({ searchParams }: { searchParams: PageProps<"/cart">["se
         seconds.
       </p>
 
-      <div className="mt-6 grid gap-3 md:gap-4 lg:grid-cols-12">
+      <div className="mt-6 grid gap-6 lg:grid-cols-12">
         {/* Item list */}
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-8 xl:col-span-9">
           <div className="mb-3 flex items-center justify-between gap-3">
             <SectionHeader eyebrow="Items" title="Your top-ups & cards" as="h2" className="mb-0" />
             <Link
@@ -54,7 +54,7 @@ async function CartBody({ searchParams }: { searchParams: PageProps<"/cart">["se
         </div>
 
         {/* Summary rail */}
-        <div className="space-y-3 lg:sticky lg:top-24 lg:col-span-4 lg:h-fit">
+        <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-4 xl:col-span-3 lg:h-fit">
           <ChOrderSummary />
           <Tile tint="sage" className="p-5">
             <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">

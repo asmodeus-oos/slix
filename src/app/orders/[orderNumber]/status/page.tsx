@@ -56,7 +56,7 @@ export default function OrderStatusPage(props: PageProps<"/orders/[orderNumber]/
   return (
     <Suspense
       fallback={
-        <div className="mx-auto min-h-96 max-w-6xl rounded-tile bg-card-muted px-4 py-10" aria-hidden />
+        <div className="w-full min-h-96 rounded-tile bg-card-muted px-4 py-10" aria-hidden />
       }
     >
       <OrderStatusBody params={props.params} />
@@ -78,7 +78,7 @@ async function OrderStatusBody({ params }: { params: PageProps<"/orders/[orderNu
     timeFmt.format(new Date(orderedAt + STAGE_OFFSET_SECONDS[i] * 1_000)) + " UTC";
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-10 pt-6 md:pt-10">
       <h1 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
         Order <span className="font-mono tnum">{orderNumber}</span>
       </h1>

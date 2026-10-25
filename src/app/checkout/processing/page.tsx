@@ -15,7 +15,7 @@ export const metadata = { title: "Processing payment" };
 
 export default function ProcessingCheckoutPage(props: PageProps<"/checkout/processing">) {
   return (
-    <Suspense fallback={<div className="mx-auto min-h-72 max-w-3xl rounded-tile bg-card-muted px-4 py-10" aria-hidden />}>
+    <Suspense fallback={<div className="w-full min-h-72 rounded-tile bg-card-muted px-4 py-10" aria-hidden />}>
       <ProcessingBody searchParams={props.searchParams} />
     </Suspense>
   );
@@ -26,7 +26,7 @@ async function ProcessingBody({ searchParams }: { searchParams: PageProps<"/chec
   const express = sp?.express === "1";
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-10 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-10 pt-6 md:pt-10">
       <h1 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
         Securely confirming your payment
       </h1>

@@ -126,7 +126,7 @@ async function CategoryBody({ slug }: { slug: string }) {
           {/* Curated top-most-popular row */}
           <section aria-labelledby="top-ten">
             <SectionHeader eyebrow="Most popular" title="Top titles on this shelf" />
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
               {top.map((p) => (
                 <li key={p.item.slug}>
                   <SfProductCard
@@ -143,7 +143,7 @@ async function CategoryBody({ slug }: { slug: string }) {
           {/* Full taxonomy grid */}
           <section aria-labelledby="all-items">
             <SectionHeader eyebrow={`${items.length} items`} title={`All ${cat.label.toLowerCase()} listings`} />
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
               {items.map((p) => (
                 <li key={p.item.slug}>
                   <SfProductCard
@@ -217,7 +217,7 @@ export default async function CategoryPage({
   if (!cat || !copy) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfCrumb items={[{ label: "Home", href: "/" }, { label: "Categories", href: "/games" }, { label: cat.label }]} />
       <div className="mt-3">
         <SfPageHero

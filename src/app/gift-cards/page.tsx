@@ -34,7 +34,7 @@ async function CardsBody() {
           <p className="tnum mb-3 text-xs text-ink-faint" aria-live="polite">
             {cards.length} brands · every code scanned and verified before reveal
           </p>
-          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
             {cards.map((p) => (
               <li key={p.item.slug}>
                 <SfProductCard
@@ -88,7 +88,7 @@ async function CardsBody() {
 
 export default function GiftCardsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfPageHero
         eyebrow="Digital vouchers"
         badge={{ tone: "ok", label: "Scanned & verified before reveal" }}

@@ -41,7 +41,7 @@ export default async function BulkOrderPage() {
   const { game, config } = studio;
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-16 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-16 pt-6 md:pt-10">
       {/* Tool hero — one h1 per page */}
       <Tile tint="sand" className="p-6 md:p-9">
         <div className="mb-4 flex flex-wrap items-center gap-2">

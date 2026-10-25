@@ -11,7 +11,7 @@ export function AuthShellLayout({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto max-w-6xl px-4 pb-20 pt-6 md:pt-10 ${className}`}>{children}</div>
+    <div className={`w-full px-4 sm:px-6 lg:px-8 xl:px-12 pb-20 pt-6 md:pt-10 ${className}`}>{children}</div>
   );
 }
 

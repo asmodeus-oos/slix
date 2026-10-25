@@ -12,9 +12,9 @@ export function AdminShell({
   children: ReactNode;
 }) {
   return (
-    <div className="w-full lg:pl-[17.5rem] px-3 py-4 sm:px-6 sm:py-6">
-      <div className="mx-auto max-w-[1400px]">
-        {/* KVIST Backoffice Page Header */}
+    <div className="w-full lg:pl-[17.5rem] px-4 py-4 sm:px-6 lg:px-8 xl:px-10">
+      <div className="w-full">
+        {/* Full-screen KVIST Backoffice Page Header */}
         <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">

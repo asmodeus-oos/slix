@@ -24,7 +24,7 @@ export default async function CsatisfactionPage(props: PageProps<"/support/csat/
   if (!PARAM_RE.test(resolved)) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <div className="grid gap-3 md:grid-cols-12 md:gap-4">
         <Tile tint="card" className="bento-in p-7 md:col-span-8 md:p-9" style={{ "--i": 0 } as React.CSSProperties}>
           <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-1.5 text-2xs text-ink-faint">

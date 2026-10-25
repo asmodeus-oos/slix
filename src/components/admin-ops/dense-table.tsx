@@ -92,7 +92,6 @@ export function StatTile({
   value,
   sub,
   tint = "card",
-  tone: _tone,
 }: {
   label: string;
   value: ReactNode;

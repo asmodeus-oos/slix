@@ -164,7 +164,7 @@ export default function RegionSelectorPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfPageHero
         eyebrow="Global regions"
         badge={{ tone: "neutral", label: "Display currency, not account region" }}

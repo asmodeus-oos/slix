@@ -40,7 +40,7 @@ export function ChCartDrawer({ open, returnPath = "/cart" }: { open: boolean; re
       {/* Slide-in Tile Drawer matching KVIST */}
       <aside
         aria-label="Quick cart contents"
-        className="relative z-10 m-2 flex h-[calc(100%-1rem)] w-[min(480px,calc(100vw-16px))] flex-col rounded-[28px] border border-line bg-card p-6 shadow-lift overflow-hidden"
+        className="relative z-10 m-0 flex h-full w-full sm:m-3 sm:h-[calc(100%-1.5rem)] sm:w-[min(560px,calc(100vw-24px))] flex-col rounded-none sm:rounded-[32px] border-0 sm:border border-line bg-card p-5 sm:p-6 shadow-lift overflow-hidden"
       >
         {/* Drawer Header with Rotating Close Button */}
         <div className="flex items-center justify-between border-b border-line pb-4">

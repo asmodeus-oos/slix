@@ -22,7 +22,7 @@ export default async function KbCollectionPage(props: PageProps<"/kb/[slug]">) {
   if (!collection) notFound();
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       {/* Collection header + article list */}
       <Tile tint={collection.tint} className="bento-in p-7 md:p-10" style={{ "--i": 0 } as React.CSSProperties}>
         <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-1.5 text-2xs text-ink-faint">

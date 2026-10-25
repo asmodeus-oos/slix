@@ -106,7 +106,7 @@ async function DealsBody() {
       <p className="tnum mb-3 text-xs text-ink-faint" aria-live="polite">
         {deals.length} live promotions · first-come vault inventory
       </p>
-      <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {deals.map((d, i) => (
           <DealCard key={d.deno.sku} deal={d} dealIndex={i} />
         ))}
@@ -117,7 +117,7 @@ async function DealsBody() {
 
 export default function DealsPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfPageHero
         eyebrow="Flash sales"
         badge={{ tone: "danger", label: "Stock-limited promotions" }}

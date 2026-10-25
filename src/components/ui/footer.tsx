@@ -45,9 +45,9 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
 
 export function StoreFooter() {
   return (
-    <footer className="mt-16 px-3 pb-6 sm:px-5 sm:pb-8">
-      {/* Deep Inky Organic Bento Card matching KVIST */}
-      <div className="mx-auto max-w-6xl rounded-[28px] bg-ink px-6 py-12 text-canvas sm:rounded-[32px] sm:px-12 sm:pt-14 shadow-lift">
+    <footer className="mt-16 w-full px-3 pb-6 sm:px-6 lg:px-8 xl:px-10 sm:pb-8">
+      {/* Full-screen Deep Inky Organic Bento Card matching KVIST */}
+      <div className="w-full rounded-[28px] bg-ink px-6 py-12 text-canvas sm:rounded-[36px] sm:px-12 sm:pt-14 shadow-lift">
         <div className="grid gap-10 md:grid-cols-[1.3fr_2fr] md:gap-14">
           {/* Brand & Vision Column */}
           <div>
@@ -101,8 +101,13 @@ export function StoreFooter() {
           </div>
         </div>
 
+        {/* KVIST Giant Architectural Monogram Watermark */}
+        <div className="mt-12 select-none overflow-hidden text-center font-display text-[clamp(4.5rem,18vw,16rem)] font-black leading-none tracking-[-0.06em] text-canvas/[0.05]" aria-hidden>
+          SLIX
+        </div>
+
         {/* Bottom Bar with Real-time Status Pulse */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-canvas/15 pt-8 text-[12px] text-canvas/60 sm:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-canvas/15 pt-8 text-[12px] text-canvas/60 sm:flex-row">
           <div className="flex items-center gap-2">
             <span className="relative grid size-2 place-items-center">
               <span className="absolute size-2 animate-ping rounded-full bg-ok/70" />

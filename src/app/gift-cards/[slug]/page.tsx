@@ -169,7 +169,7 @@ export default async function GiftCardPage({ params }: { params: Promise<{ slug:
   const siblings = (await getGiftCards()).filter((p) => p.item.slug !== slug).slice(0, 4);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <SfCrumb
         items={[
           { label: "Home", href: "/" },

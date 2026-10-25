@@ -20,7 +20,7 @@ export const metadata = {
 
 export default function SupportHubPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       {/* Search hero */}
       <Tile tint="sand" className="bento-in p-7 md:p-10" style={{ "--i": 0 } as React.CSSProperties}>
         <h1 className="max-w-2xl font-display text-3xl font-bold leading-[1.15] tracking-tight text-ink md:text-5xl">

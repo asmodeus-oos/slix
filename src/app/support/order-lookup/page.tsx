@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function OrderLookupPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-4 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-4 pt-6 md:pt-10">
       <Tile tint="sand" className="bento-in mb-4 p-7 md:p-9" style={{ "--i": 0 } as React.CSSProperties}>
         <Badge tone="accent" className="mb-4">No login needed</Badge>
         <h1 className="max-w-2xl font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">

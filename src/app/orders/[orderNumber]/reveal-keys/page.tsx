@@ -16,7 +16,7 @@ export default function RevealKeysPage(props: PageProps<"/orders/[orderNumber]/r
   return (
     <Suspense
       fallback={
-        <div className="mx-auto min-h-72 max-w-3xl rounded-tile bg-card-muted px-4 py-10" aria-hidden />
+        <div className="w-full min-h-72 rounded-tile bg-card-muted px-4 py-10" aria-hidden />
       }
     >
       <RevealKeysBody params={props.params} />
@@ -28,7 +28,7 @@ async function RevealKeysBody({ params }: { params: PageProps<"/orders/[orderNum
   const { orderNumber } = await params;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-10 pt-6 md:pt-10">
+    <div className="w-full px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 pb-10 pt-6 md:pt-10">
       <h1 className="font-display text-3xl font-bold tracking-tight text-ink md:text-4xl">
         Reveal keys
       </h1>
