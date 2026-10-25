@@ -1,224 +1,198 @@
-/* PAGE-055 done — /account (overview bento dashboard) */
+/* /account — KVIST Account Dashboard matching demo.codeandchill.store/kvist/account */
 
 import Link from "next/link";
-import { Book, Coins, Gamepad, Heart, Shield, Ticket, Wallet as WalletIcon, Zap } from "@/components/icon";
-import { Badge } from "@/components/ui/badge";
-import { Tile } from "@/components/ui/tile";
-import { ButtonLink } from "@/components/ui/button";
-import { StatusPill } from "@/components/ui/status-pill";
+import { Zap, ShieldCheck, ArrowRight } from "@/components/icon";
 import { formatUSD } from "@/components/ui/price";
-import { getCatalogItem } from "@/lib/catalog";
-import { AcPageTitle, AcMeter, AcStat } from "@/components/account/kit";
 import {
-  AC_PLAYER_SEED, AC_SECURITY_SCORE, AC_TIER, AC_WALLET, AC_POINTS, AC_NEXT_TIER, AC_NEXT_TIER_AT,
-  acFmtShortDate, acOrderProgress, acRecentOrders,
+  AC_WALLET, AC_SECURITY_SCORE, AC_TIER,
+  acFmtShortDate, acRecentOrders,
 } from "@/components/account/demo-data";
 
-export const metadata = { title: "Account overview" };
+export const metadata = {
+  title: "Your Account — Slix",
+  description: "Manage your gamer profile, order history, wallet balance, and security credentials.",
+};
 
-/* The account section's one h1 per page lives here via AcPageTitle.     */
-function ProgressDots({ done }: { done: number }) {
-  return (
-    <span aria-label={`Delivery progress: ${done} of 5 steps`} className="flex items-center gap-1">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <span key={i} aria-hidden className={`size-1.5 rounded-pill ${i < done ? "bg-accent" : "bg-line"}`} />
-      ))}
-    </span>
-  );
-}
+const ORDER_STEPS = ["Confirmed", "Routing", "Carrier dispatched", "Delivered"];
+
+const STATUS_MAP: Record<string, { label: string; stepIndex: number; tone: "ok" | "warn" | "neutral" | "danger" }> = {
+  delivered: { label: "Delivered", stepIndex: 3, tone: "ok" },
+  delivering: { label: "Carrier dispatched", stepIndex: 2, tone: "ok" },
+  processing: { label: "Routing", stepIndex: 1, tone: "warn" },
+  paid: { label: "Confirmed", stepIndex: 0, tone: "neutral" },
+  pending: { label: "Confirmed", stepIndex: 0, tone: "neutral" },
+  refunded: { label: "Refunded", stepIndex: -1, tone: "warn" },
+  failed: { label: "Failed", stepIndex: -1, tone: "danger" },
+};
 
 export default function AccountOverviewPage() {
-  const recent = acRecentOrders(5);
+  const orders = acRecentOrders(6);
+  const firstName = "Nova";
+  const email = "nova@slix.gg";
 
   return (
-    <>
-      <AcPageTitle
-        eyebrow="Account"
-        title="Your Slix dashboard"
-        intro="Wallet, orders, loyalty and security — everything in one warm place."
-        action={{ label: "Open wallet", href: "/account/wallet" }}
-      />
-      <div className="grid gap-3 md:grid-cols-12 md:gap-4">
-      {/* Wallet balance tile */}
-      <Tile tint="sand" className="p-6 md:col-span-5">
-        <div className="flex items-start justify-between">
+    <div className="w-full">
+      <div className="grid gap-4 lg:grid-cols-12 w-full">
+        {/* ── Left Column: User Profile Card (4 cols) ────────────────────── */}
+        <div className="tile flex flex-col justify-between p-6 sm:p-10 lg:col-span-4 rounded-[28px] border border-line/70 bg-card shadow-tile">
           <div>
-            <p className="text-2xs font-semibold tracking-widest text-ink-faint uppercase">Wallet balance</p>
-            <p className="tnum mt-1 font-display text-4xl font-bold text-ink">
-              {formatUSD(AC_WALLET.availableCents, { compact: true })}
-            </p>
-            <p className="mt-1 text-xs text-ink-soft">
-              <span className="tnum">{formatUSD(AC_WALLET.pendingCents, { compact: true })}</span> pending
-              (bank transfer, clears in ~1 day)
-            </p>
-          </div>
-          <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-tile-md bg-card">
-            <WalletIcon className="size-5 text-ink" />
-          </span>
-        </div>
-        <div className="mt-5 flex flex-wrap gap-2">
-          <ButtonLink href="/account/wallet/deposit" size="sm">Deposit funds</ButtonLink>
-          <ButtonLink href="/account/wallet" variant="secondary" size="sm">Open wallet</ButtonLink>
-        </div>
-      </Tile>
-
-      {/* Loyalty tile */}
-      <Tile tint="butter" className="p-6 md:col-span-4">
-        <AcStat label="Loyalty points" value={AC_POINTS.toLocaleString("en-US")} hint={`${AC_TIER} tier — keep earning`} />
-        <div className="mt-4">
-          <AcMeter value={AC_POINTS} max={AC_NEXT_TIER_AT} label={`Progress to ${AC_NEXT_TIER} tier`} track="bg-card" />
-          <p className="tnum mt-2 text-xs text-ink-soft">
-            {(AC_NEXT_TIER_AT - AC_POINTS).toLocaleString("en-US")} points to {AC_NEXT_TIER}
-          </p>
-        </div>
-        <ButtonLink href="/account/rewards" variant="secondary" size="sm" className="mt-5">
-          Reward center
-        </ButtonLink>
-      </Tile>
-
-      {/* Support tile */}
-      <Tile tint="sky" className="flex flex-col justify-between p-6 md:col-span-3">
-        <span aria-hidden className="flex size-11 items-center justify-center rounded-tile-md bg-card">
-          <Ticket className="size-5 text-accent" />
-        </span>
-        <div className="mt-4">
-          <AcStat label="Support" value="1" hint="Active ticket — reply within 4h" />
-          <ButtonLink href="/support" variant="secondary" size="sm" className="mt-4">
-            Open tickets
-          </ButtonLink>
-        </div>
-      </Tile>
-
-      {/* Recent orders */}
-      <Tile tint="card" className="p-6 md:col-span-7">
-        <div className="mb-4 flex items-end justify-between gap-4">
-          <h2 className="font-display text-xl font-bold text-ink">Recent orders</h2>
-          <Link href="/account/orders" className="min-h-11 text-sm font-semibold text-accent">
-            All orders
-          </Link>
-        </div>
-        <ul className="divide-y divide-line">
-          {recent.map((o) => (
-            <li key={o.number} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-3">
-              <Link href={`/account/orders/${o.number}`} className="min-w-0 flex-1 cursor-pointer">
-                <span className="tnum block text-sm font-semibold text-ink">{o.number}</span>
-                <span className="block text-xs text-ink-soft">
-                  {o.items.map((it) => it.gameName).join(" · ")} · {acFmtShortDate(o.placedAt)}
-                </span>
-              </Link>
-              <ProgressDots done={acOrderProgress(o)} />
-              <StatusPill status={o.status} />
-              <span className="tnum w-16 text-right text-sm font-semibold text-ink">
-                {formatUSD(o.totalCents, { compact: true })}
-              </span>
-              <Link
-                href={`/topup/${o.items[0].gameSlug}`}
-                className="min-h-11 rounded-pill text-xs font-semibold text-accent underline-offset-2 hover:underline"
-              >
-                Re-order
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Tile>
-
-      {/* Saved player cards */}
-      <Tile tint="sage" className="p-6 md:col-span-5">
-        <div className="mb-4 flex items-end justify-between gap-4">
-          <h2 className="font-display text-xl font-bold text-ink">Saved players</h2>
-          <Link href="/account/player-book" className="min-h-11 text-sm font-semibold text-accent">
-            Player book
-          </Link>
-        </div>
-        <ul className="flex flex-col gap-2">
-          {AC_PLAYER_SEED.map((p) => (
-            <li key={p.id} className="flex items-center justify-between gap-3 rounded-tile-md bg-card px-4 py-3">
-              <div className="min-w-0">
-                <p className="truncate text-sm font-semibold text-ink">
-                  {getCatalogItem(p.gameSlug)?.name ?? p.gameSlug}
-                  {p.favorite && <Badge tone="warn" dot={false} className="ms-2">Fav</Badge>}
-                </p>
-                <p className="tnum truncate text-xs text-ink-soft">{p.gameId}</p>
-              </div>
-              <Link
-                href={`/topup/${p.gameSlug}`}
-                className="min-h-11 shrink-0 rounded-pill px-2 text-xs font-semibold text-accent underline-offset-2 hover:underline"
-              >
-                Top up
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Tile>
-
-      {/* Security score */}
-      <Tile tint="card-muted" className="flex items-center gap-4 p-6 md:col-span-4">
-        <div
-          role="img"
-          aria-label={`Security health score ${AC_SECURITY_SCORE} out of 100`}
-          className="relative shrink-0"
-        >
-          <svg viewBox="0 0 72 72" className="size-20 -rotate-90">
-            <circle cx="36" cy="36" r="30" fill="none" strokeWidth="8" className="stroke-line" />
-            <circle
-              cx="36" cy="36" r="30" fill="none" strokeWidth="8" strokeLinecap="round"
-              className="stroke-ok"
-              strokeDasharray={`${(AC_SECURITY_SCORE / 100) * 188.5} 188.5`}
-            />
-          </svg>
-          <p className="tnum absolute inset-0 flex rotate-90 items-center justify-center font-display text-lg font-bold text-ink">
-            {AC_SECURITY_SCORE}
-          </p>
-        </div>
-        <div>
-          <p className="flex items-center gap-2 font-display font-bold text-ink">
-            <Shield className="size-4 text-ok" aria-hidden /> Security health
-          </p>
-          <p className="mt-1 text-sm leading-snug text-ink-soft">
-            Good. Turn on 2FA to reach <span className="tnum font-semibold text-ink">100</span>.
-          </p>
-          <ButtonLink href="/account/security" variant="secondary" size="sm" className="mt-3">
-            Security center
-          </ButtonLink>
-        </div>
-      </Tile>
-
-      {/* Quick actions */}
-      <div className="grid grid-cols-2 gap-3 md:col-span-8 md:grid-cols-4">
-        {[
-          { href: "/account/player-book", icon: <Book className="size-5 text-accent" />, t: "Player book", x: "IDs & servers" },
-          { href: "/account/wishlist", icon: <Heart className="size-5 text-danger" />, t: "Wishlist", x: "Price-drop alerts" },
-          { href: "/account/referrals", icon: <Zap className="size-5 text-warn" />, t: "Referrals", x: "Earn commission" },
-          { href: "/account/cashback", icon: <Coins className="size-5 text-ok" />, t: "Cashback", x: "Campaign rewards" },
-        ].map((a) => (
-          <Link
-            key={a.href}
-            href={a.href}
-            className="group flex cursor-pointer flex-col gap-2 rounded-tile bg-card p-4 shadow-tile transition-all duration-200 ease-expo hover:-translate-y-0.5 hover:shadow-lift"
-          >
-            <span aria-hidden className="flex size-10 items-center justify-center rounded-tile-md bg-card-muted">
-              {a.icon}
+            {/* Avatar Pill Badge */}
+            <span className="grid size-16 place-items-center rounded-full bg-accent font-display text-2xl font-bold text-white shadow-sm">
+              {firstName.slice(0, 2).toUpperCase()}
             </span>
-            <p className="text-sm font-semibold text-ink">{a.t}</p>
-            <p className="text-xs text-ink-soft">{a.x}</p>
-          </Link>
-        ))}
-      </div>
 
-      {/* Gift shortcut strip */}
-      <Tile tint="blush" className="flex items-center gap-4 p-5 md:col-span-12">
-        <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-tile-md bg-card">
-          <Gamepad className="size-5 text-ink" />
-        </span>
-        <p className="flex-1 text-sm text-ink-soft">
-          Send any top-up as a gift — claim links with a note, delivery confirmed in your
-          <Link href="/account/gifts" className="mx-1 font-semibold text-accent underline-offset-2 hover:underline">gift history</Link>.
-        </p>
-        <ButtonLink href="/games" variant="secondary" size="sm">
-          Browse catalog
-        </ButtonLink>
-      </Tile>
+            {/* Personalized Headline */}
+            <h1 className="font-display mt-6 text-4xl sm:text-5xl font-bold tracking-tight text-ink">
+              Hi, {firstName}.
+            </h1>
+            <p className="mt-2 text-ink-soft text-[14px]">
+              {email}
+            </p>
+
+            {/* Tier & Demo Notice */}
+            <div className="mt-4 rounded-2xl bg-canvas p-4 border border-line/60">
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-[11px] uppercase tracking-wider text-ink-soft">
+                  Membership Tier
+                </span>
+                <span className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-ok">
+                  <ShieldCheck className="size-3 text-ok" aria-hidden /> Tier {AC_TIER}
+                </span>
+              </div>
+              <p className="mt-2 text-[12px] text-ink-soft">
+                Verified gamer account with instant escrow fulfillment and security score {AC_SECURITY_SCORE}/100.
+              </p>
+            </div>
+
+            {/* Wallet quick balance tile */}
+            <div className="mt-4 rounded-2xl bg-[#E6F3E6] dark:bg-[#152718] p-4 border border-[#B9E0BA]/60 dark:border-[#244228]/60">
+              <span className="font-mono text-[11px] uppercase tracking-wider text-ink-soft">
+                Wallet balance
+              </span>
+              <p className="font-display text-2xl font-bold text-ink mt-0.5">
+                {formatUSD(AC_WALLET.availableCents)}
+              </p>
+              <Link
+                href="/account/wallet"
+                className="mt-2 inline-flex items-center gap-1 text-[12px] font-semibold text-ink hover:underline"
+              >
+                <span>Deposit / History</span>
+                <ArrowRight className="size-3" aria-hidden />
+              </Link>
+            </div>
+          </div>
+
+          {/* Action Buttons */}
+          <div className="mt-8 flex flex-col gap-2.5">
+            <Link
+              href="/admin"
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-[14px] font-semibold text-canvas transition-all hover:bg-ink/85 active:scale-[0.98]"
+            >
+              <Zap className="size-4" aria-hidden />
+              <span>Open Backoffice</span>
+            </Link>
+            <Link
+              href="/auth/login"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-line/80 bg-canvas px-6 text-[14px] font-medium text-ink transition-colors hover:bg-card active:scale-[0.98]"
+            >
+              Sign out
+            </Link>
+          </div>
+        </div>
+
+        {/* ── Right Column: Orders Feed (8 cols) ─────────────────────────── */}
+        <div className="tile p-6 sm:p-10 lg:col-span-8 rounded-[28px] border border-line/70 bg-card shadow-tile">
+          {/* Header */}
+          <div className="flex items-end justify-between border-b border-line/60 pb-5">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-soft">
+                Orders
+              </p>
+              <h2 className="mt-1 font-display text-3xl font-bold tracking-tight text-ink">
+                Your orders
+              </h2>
+            </div>
+            <span className="font-mono text-[13px] text-ink-soft">
+              {orders.length} total
+            </span>
+          </div>
+
+          {/* Orders List */}
+          <ul className="mt-6 space-y-4">
+            {orders.map((o) => {
+              const meta = STATUS_MAP[o.status] ?? { label: o.status, stepIndex: 0, tone: "neutral" };
+              const currentStep = meta.stepIndex;
+              const firstItem = o.items[0];
+
+              return (
+                <li
+                  key={o.number}
+                  className="rounded-3xl bg-canvas p-5 border border-line/60 transition-all hover:border-line"
+                >
+                  {/* Top info line */}
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center gap-3.5">
+                      {/* Item thumbnail icon */}
+                      <span className="grid size-12 place-items-center rounded-2xl bg-card border border-line font-display text-base font-black text-ink shadow-xs">
+                        {firstItem?.gameName.slice(0, 2).toUpperCase() || "SL"}
+                      </span>
+                      <div>
+                        <Link
+                          href={`/account/orders/${o.number}`}
+                          className="font-medium text-ink hover:underline font-mono text-[14px]"
+                        >
+                          {o.number}
+                        </Link>
+                        <p className="text-[13px] text-ink-soft">
+                          {acFmtShortDate(o.placedAt)} · {firstItem?.gameName || "Item"} ({firstItem?.label || ""})
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="text-right">
+                      <p className="font-display text-xl font-bold text-ink">
+                        {formatUSD(o.totalCents)}
+                      </p>
+                      <span className={`inline-flex items-center gap-1 font-mono text-[11px] font-semibold uppercase ${
+                        meta.tone === "ok" ? "text-ok" : meta.tone === "warn" ? "text-warn" : "text-ink-soft"
+                      }`}>
+                        {meta.label}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* 4-step progress stepper matching KVIST */}
+                  {currentStep >= 0 && (
+                    <div className="mt-5 grid grid-cols-4 gap-2">
+                      {ORDER_STEPS.map((step, idx) => {
+                        const isDone = idx <= currentStep;
+                        return (
+                          <div key={step}>
+                            <div className="h-1.5 overflow-hidden rounded-full bg-line">
+                              <div
+                                className={`h-full rounded-full transition-all duration-500 ${
+                                  isDone ? "bg-ink" : "bg-transparent"
+                                }`}
+                              />
+                            </div>
+                            <p
+                              className={`mt-1.5 text-[11px] font-medium leading-tight ${
+                                isDone ? "text-ink" : "text-ink-faint"
+                              }`}
+                            >
+                              {step}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
       </div>
-    </>
+    </div>
   );
 }

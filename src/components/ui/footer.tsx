@@ -5,6 +5,7 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
   {
     title: "Catalog",
     links: [
+      { href: "/shop", label: "Shop all" },
       { href: "/games", label: "All games" },
       { href: "/gift-cards", label: "Gift cards" },
       { href: "/streaming-apps", label: "Streaming & apps" },

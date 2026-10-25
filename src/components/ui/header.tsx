@@ -4,6 +4,7 @@ import { ThemeToggle } from "@/components/theme";
 import { CartBadge } from "./cart-badge";
 
 const NAV = [
+  { href: "/shop", label: "Shop" },
   { href: "/games", label: "Games" },
   { href: "/gift-cards", label: "Gift cards" },
   { href: "/streaming-apps", label: "Streaming & apps" },
