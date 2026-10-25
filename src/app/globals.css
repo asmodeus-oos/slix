@@ -163,4 +163,38 @@
   .tnum {
     font-variant-numeric: tabular-nums;
   }
+
+  /* KVIST Bento & Pill primitives */
+  .tile {
+    border-radius: var(--radius-tile);
+    background-color: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-tile);
+    transition: all 0.3s var(--ease-expo);
+  }
+
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.035em;
+  }
+
+  /* KVIST View Transitions */
+  ::view-transition-old(root) {
+    animation: 0.42s var(--ease-expo) both vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 0.42s var(--ease-expo) both vt-in;
+  }
+  @keyframes vt-out {
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes vt-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
 }

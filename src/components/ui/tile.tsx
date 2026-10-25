@@ -1,21 +1,31 @@
 import type { ElementType, ReactNode } from "react";
 
 /* Bento Tile — the core card of the Warm Bento system (docs/DESIGN.md).
-   Tints map to the KVIST pastels; hover lift only on pointer devices.     */
+   Tints map to the KVIST pastels; organic 28px rounded corners, dual shadow. */
 
-type Tint = "sand" | "sage" | "sky" | "blush" | "butter" | "card" | "card-muted" | "muted" | "warn" | "danger";
+export type Tint =
+  | "sand"
+  | "sage"
+  | "sky"
+  | "blush"
+  | "butter"
+  | "card"
+  | "card-muted"
+  | "muted"
+  | "warn"
+  | "danger";
 
 const tints: Record<Tint, string> = {
-  sand: "bg-sand",
-  sage: "bg-sage",
-  sky: "bg-sky",
-  blush: "bg-blush",
-  butter: "bg-butter",
-  card: "bg-card",
-  "card-muted": "bg-card-muted",
-  muted: "bg-card-muted",
-  warn: "bg-warn-soft",
-  danger: "bg-danger-soft",
+  sand: "bg-sand text-ink",
+  sage: "bg-sage text-ink",
+  sky: "bg-sky text-ink",
+  blush: "bg-blush text-ink",
+  butter: "bg-butter text-ink",
+  card: "bg-card text-ink",
+  "card-muted": "bg-card-muted text-ink",
+  muted: "bg-card-muted text-ink",
+  warn: "bg-warn-soft text-ink",
+  danger: "bg-danger-soft text-ink",
 };
 
 export function Tile({
@@ -31,7 +41,10 @@ export function Tile({
   children: ReactNode;
 } & React.HTMLAttributes<HTMLElement>) {
   return (
-    <Tag className={`rounded-tile shadow-tile ${tints[tint]} ${className}`} {...rest}>
+    <Tag
+      className={`rounded-tile border border-line/60 shadow-tile transition-all duration-300 ease-expo ${tints[tint]} ${className}`}
+      {...rest}
+    >
       {children}
     </Tag>
   );

@@ -3,7 +3,7 @@ import { Zap, Shield, Clock, Chat } from "@/components/icon";
 
 const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
   {
-    title: "Top-ups",
+    title: "Catalog",
     links: [
       { href: "/games", label: "All games" },
       { href: "/gift-cards", label: "Gift cards" },
@@ -45,54 +45,74 @@ const GROUPS: { title: string; links: { href: string; label: string }[] }[] = [
 
 export function StoreFooter() {
   return (
-    <footer className="mt-16 border-t border-line">
-      <div className="mx-auto max-w-6xl px-4 py-12">
-        <div className="grid gap-10 md:grid-cols-[1.2fr_repeat(4,1fr)]">
+    <footer className="mt-16 px-3 pb-6 sm:px-5 sm:pb-8">
+      {/* Deep Inky Organic Bento Card matching KVIST */}
+      <div className="mx-auto max-w-6xl rounded-[28px] bg-ink px-6 py-12 text-canvas sm:rounded-[32px] sm:px-12 sm:pt-14 shadow-lift">
+        <div className="grid gap-10 md:grid-cols-[1.3fr_2fr] md:gap-14">
+          {/* Brand & Vision Column */}
           <div>
-            <Link href="/" className="flex cursor-pointer items-center gap-2" aria-label="Slix home">
-              <span className="flex size-8 items-center justify-center rounded-tile-md bg-ink text-canvas">
+            <Link href="/" className="inline-flex cursor-pointer items-center gap-2 font-display text-[24px] font-bold tracking-tight text-canvas" aria-label="Slix home">
+              <span className="grid size-8 place-items-center rounded-full bg-canvas text-ink">
                 <Zap className="size-4" aria-hidden />
               </span>
-              <span className="font-display text-lg font-bold tracking-tight">Slix</span>
+              <span>Slix</span>
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-soft">
-              Official-source game currency, gift cards and credits — delivered in under a minute,
-              backed by escrow-grade order tracking.
+            <p className="mt-4 max-w-sm font-display text-2xl font-semibold leading-snug tracking-tight text-canvas/90 sm:text-3xl">
+              Calm gaming top-ups. Instant digital currency.
             </p>
-            <ul className="mt-4 flex flex-wrap items-center gap-2 text-2xs text-ink-faint">
-              <li className="flex items-center gap-1.5 rounded-pill bg-card px-3 py-2">
-                <Shield className="size-3.5 text-ok" aria-hidden /> PCI-DSS payments
-              </li>
-              <li className="flex items-center gap-1.5 rounded-pill bg-card px-3 py-2">
-                <Clock className="size-3.5 text-ok" aria-hidden /> 60s delivery
-              </li>
-              <li className="flex items-center gap-1.5 rounded-pill bg-card px-3 py-2">
-                <Chat className="size-3.5 text-ok" aria-hidden /> 24/7 chat
-              </li>
-            </ul>
+            <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-canvas/70">
+              Official-source top-ups for PUBG, Free Fire, COD, Genshin, Roblox, Steam and TikTok — verified in 60 seconds with escrow-grade cryptographic tracking.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-canvas/10 px-3 py-1 font-mono text-[11px] text-canvas/90">
+                <Shield className="size-3 text-ok" aria-hidden /> PCI-DSS 4.0
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-canvas/10 px-3 py-1 font-mono text-[11px] text-canvas/90">
+                <Clock className="size-3 text-ok" aria-hidden /> &lt;60s SLA
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-canvas/10 px-3 py-1 font-mono text-[11px] text-canvas/90">
+                <Chat className="size-3 text-ok" aria-hidden /> 24/7 Ops
+              </span>
+            </div>
           </div>
 
-          {GROUPS.map((g) => (
-            <nav key={g.title} aria-label={g.title}>
-              <h2 className="mb-3 text-2xs font-semibold tracking-widest text-ink-faint uppercase">
-                {g.title}
-              </h2>
-              <ul className="space-y-2">
-                {g.links.map((l) => (
-                  <li key={l.href + l.label}>
-                    <Link href={l.href} className="cursor-pointer text-sm text-ink-soft hover:text-ink">
-                      {l.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          ))}
+          {/* Navigation Links Grid */}
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+            {GROUPS.map((g) => (
+              <nav key={g.title} aria-label={g.title}>
+                <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-canvas/50">
+                  {g.title}
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {g.links.map((l) => (
+                    <li key={l.href + l.label}>
+                      <Link
+                        href={l.href}
+                        className="inline-block text-[14px] text-canvas/80 transition-colors hover:text-canvas hover:translate-x-0.5 duration-150"
+                      >
+                        {l.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            ))}
+          </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-line pt-6 text-2xs text-ink-faint sm:flex-row">
-          <p>© 2026 Slix Technologies FZ-LLC. Not affiliated with any game publisher.</p>
-          <p className="tnum">Visa · Mastercard · Apple Pay · PayPal · Crypto · Wallet</p>
+        {/* Bottom Bar with Real-time Status Pulse */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-canvas/15 pt-8 text-[12px] text-canvas/60 sm:flex-row">
+          <div className="flex items-center gap-2">
+            <span className="relative grid size-2 place-items-center">
+              <span className="absolute size-2 animate-ping rounded-full bg-ok/70" />
+              <span className="size-2 rounded-full bg-ok" />
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-canvas/80">
+              All systems operational · 99.7% automated
+            </span>
+          </div>
+          <p>© 2026 Slix Technologies FZ-LLC. All rights reserved.</p>
         </div>
       </div>
     </footer>

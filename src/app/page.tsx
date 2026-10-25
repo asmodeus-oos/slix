@@ -113,9 +113,14 @@ export default function HomePage() {
         {/* Stat tiles */}
         <div className="col-span-12 grid gap-3 md:col-span-4 md:grid-cols-2">
           {stat.map((s, i) => (
-            <Tile key={s.v} tint={(["sky", "butter", "sage"] as const)[i]} className="bento-in flex flex-col justify-between p-5" style={{ "--i": i + 1 } as React.CSSProperties}>
-              <p className="tnum font-display text-2xl font-bold text-ink">{s.k}</p>
-              <p className="text-sm text-ink-soft">{s.v}</p>
+            <Tile
+              key={s.v}
+              tint={(["sky", "butter", "sage", "blush"] as const)[i % 4]}
+              className="bento-in flex flex-col justify-between p-5 rounded-[28px] border border-line/60 transition-all hover:shadow-lift"
+              style={{ "--i": i + 1 } as React.CSSProperties}
+            >
+              <p className="tnum font-display text-3xl font-bold tracking-tight text-ink">{s.k}</p>
+              <p className="text-[13px] font-medium text-ink-soft leading-snug mt-2">{s.v}</p>
             </Tile>
           ))}
         </div>

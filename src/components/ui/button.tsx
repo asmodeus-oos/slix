@@ -6,18 +6,20 @@ import Link from "next/link";
    State contract: hover shift, focus-visible ring (global CSS), pressed scale,
    disabled 45% opacity + no hover, loading via aria-busy                          */
 
-type Variant = "primary" | "accent" | "secondary" | "danger";
+type Variant = "primary" | "accent" | "secondary" | "danger" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
   primary:
     "bg-ink text-canvas hover:bg-ink/85 active:scale-[0.98] disabled:hover:bg-ink",
   accent:
-    "bg-accent text-accent-foreground hover:brightness-110 active:scale-[0.98] disabled:hover:bg-accent",
+    "bg-accent text-white hover:brightness-110 active:scale-[0.98] disabled:hover:bg-accent",
   secondary:
-    "bg-card text-ink border border-line hover:shadow-tile active:scale-[0.98] disabled:hover:shadow-none",
+    "bg-card text-ink border border-line/80 hover:bg-canvas active:scale-[0.98] disabled:hover:bg-card",
   danger:
     "bg-danger text-canvas hover:brightness-105 active:scale-[0.98] disabled:hover:bg-danger",
+  ghost:
+    "bg-transparent text-ink-soft hover:bg-ink/[0.05] hover:text-ink active:scale-[0.98] disabled:hover:bg-transparent",
 };
 
 const sizes: Record<Size, string> = {

@@ -1,6 +1,4 @@
-import { Check } from "@/components/icon";
-
-/* Live purchase ticker — pure CSS marquee (duplicated track, translateX loop). */
+/* Live purchase ticker — KVIST marquee with live pulsing green telemetry */
 
 const PURCHASES = [
   { user: "Shadow_9x", game: "PUBG Mobile", amount: "1,800 UC", ago: "32s ago" },
@@ -21,18 +19,22 @@ export function PurchaseTicker() {
       {PURCHASES.map((p) => (
         <li
           key={key + p.user}
-          className="flex items-center gap-2 whitespace-nowrap rounded-pill bg-card px-4 py-2.5 text-sm text-ink-soft shadow-tile"
+          className="flex items-center gap-2.5 whitespace-nowrap rounded-full border border-line/60 bg-card/90 px-4 py-2 text-[13px] text-ink-soft shadow-tile backdrop-blur-sm"
         >
-          <Check className="size-4 text-ok" aria-hidden />
-          <span className="font-medium text-ink">{p.user}</span> got {p.amount}
-          <span className="text-ink-faint">on {p.game} · {p.ago}</span>
+          <span className="relative grid size-2 place-items-center">
+            <span className="absolute size-2 animate-ping rounded-full bg-ok/70" />
+            <span className="size-2 rounded-full bg-ok" />
+          </span>
+          <span className="font-semibold text-ink">{p.user}</span>
+          <span>received {p.amount}</span>
+          <span className="text-ink-faint font-mono text-[11px]">({p.game} · {p.ago})</span>
         </li>
       ))}
     </ul>
   );
 
   return (
-    <section aria-label="Recent purchases" className="overflow-hidden py-2">
+    <section aria-label="Recent purchases" className="overflow-hidden py-3">
       <p className="sr-only">Live feed of the most recent successful orders.</p>
       <div className="flex w-max animate-[marquee-x_45s_linear_infinite] motion-reduce:animate-none">
         {row("a", false)}

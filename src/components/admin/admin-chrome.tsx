@@ -1,204 +1,212 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Zap, Search } from "@/components/icon";
+import { Zap, Close } from "@/components/icon";
 import { ThemeToggle } from "@/components/theme";
 
-/* Admin chrome — isolated from the storefront: its own topbar, no cart/search,
-   no account links; sessions/permissions come later (Phase 8). Denser tokens. */
+const PRIMARY_LINKS = [
+  { href: "/admin", label: "Overview", icon: "grid" },
+  { href: "/admin/orders", label: "Orders", icon: "orders" },
+  { href: "/admin/catalog", label: "Catalog", icon: "products" },
+  { href: "/admin/inventory/suppliers", label: "Suppliers", icon: "suppliers" },
+  { href: "/admin/finance", label: "Finance & Ledger", icon: "finance" },
+  { href: "/admin/fraud", label: "Fraud & Risk", icon: "fraud" },
+  { href: "/admin/cms/banners", label: "Marketing & CMS", icon: "cms" },
+  { href: "/admin/system/telemetry", label: "Telemetry", icon: "system" },
+];
 
-const NAV: { group: string; items: { href: string; label: string }[] }[] = [
+const SECONDARY_GROUPS = [
   {
-    group: "Catalog",
+    group: "Catalog & Routes",
     items: [
-      { href: "/admin/catalog", label: "Catalog overview" },
       { href: "/admin/catalog/categories", label: "Categories" },
       { href: "/admin/catalog/games", label: "Games" },
-      { href: "/admin/catalog/gift-cards", label: "Gift cards" },
       { href: "/admin/catalog/denominations", label: "Denominations" },
       { href: "/admin/catalog/pricing/rules", label: "Pricing rules" },
-      { href: "/admin/catalog/pricing/regions", label: "Region pricing" },
-      { href: "/admin/catalog/bulk-operations", label: "Bulk operations" },
-      { href: "/admin/catalog/supplier-routes", label: "Supplier routes" },
-      { href: "/admin/catalog/merchandising", label: "Merchandising" },
+      { href: "/admin/catalog/supplier-routes", label: "Routes" },
     ],
   },
   {
-    group: "Inventory & suppliers",
+    group: "Operations & Vault",
     items: [
-      { href: "/admin/inventory/vault", label: "Vault" },
-      { href: "/admin/inventory/vault/upload", label: "Vault upload" },
-      { href: "/admin/inventory/vault/audit", label: "Vault audit" },
-      { href: "/admin/inventory/vault/quarantine", label: "Quarantine" },
-      { href: "/admin/inventory/suppliers", label: "Suppliers" },
-      { href: "/admin/inventory/suppliers/balances", label: "Supplier balances" },
-      { href: "/admin/inventory/suppliers/telemetry", label: "Supplier telemetry" },
-      { href: "/admin/inventory/alerts", label: "Stock alerts" },
-      { href: "/admin/inventory/expirations", label: "Expirations" },
-    ],
-  },
-  {
-    group: "Orders & fulfillment",
-    items: [
-      { href: "/admin/orders", label: "Orders" },
-      { href: "/admin/fulfillment/queue", label: "Fulfillment queue" },
-      { href: "/admin/fulfillment/override", label: "Manual override" },
-      { href: "/admin/orders/batch", label: "Batch tools" },
+      { href: "/admin/inventory/vault", label: "Voucher vault" },
+      { href: "/admin/fulfillment/queue", label: "Queue board" },
       { href: "/admin/orders/fraud-review", label: "Fraud review" },
-    ],
-  },
-  {
-    group: "Finance",
-    items: [
-      { href: "/admin/finance", label: "Finance home" },
-      { href: "/admin/finance/ledger", label: "Ledger" },
-      { href: "/admin/finance/ledger/adjustments", label: "Adjustments" },
-      { href: "/admin/finance/gateways", label: "Gateways" },
-      { href: "/admin/finance/cogs", label: "COGS" },
-      { href: "/admin/finance/currencies", label: "Currencies" },
-      { href: "/admin/finance/wallet-liabilities", label: "Wallet liabilities" },
-      { href: "/admin/finance/tax", label: "Tax" },
-      { href: "/admin/finance/disputes", label: "Disputes" },
-      { href: "/admin/finance/payouts", label: "Payouts" },
-      { href: "/admin/finance/audit-export", label: "Audit export" },
-      { href: "/admin/finance/analytics/sku", label: "SKU analytics" },
-      { href: "/admin/finance/forecasting", label: "Forecasting" },
-    ],
-  },
-  {
-    group: "Risk & compliance",
-    items: [
-      { href: "/admin/fraud", label: "Fraud home" },
-      { href: "/admin/fraud/rules", label: "Rules" },
-      { href: "/admin/fraud/blacklist", label: "Blacklist" },
-      { href: "/admin/fraud/anomalies", label: "Anomalies" },
-      { href: "/admin/compliance/kyc", label: "KYC" },
-      { href: "/admin/compliance/aml", label: "AML" },
-      { href: "/admin/security/events", label: "Security events" },
-      { href: "/admin/security/bot-protection", label: "Bot protection" },
-      { href: "/admin/compliance/sanctions", label: "Sanctions screening" },
-    ],
-  },
-  {
-    group: "Growth & system",
-    items: [
-      { href: "/admin/cms/banners", label: "Banners" },
-      { href: "/admin/marketing/campaigns", label: "Campaigns" },
-      { href: "/admin/marketing/coupons", label: "Coupons" },
-      { href: "/admin/marketing/affiliates", label: "Affiliates" },
-      { href: "/admin/cms/templates", label: "CMS templates" },
-      { href: "/admin/cms/seo", label: "SEO" },
-      { href: "/admin/settings/team", label: "Team" },
-      { href: "/admin/settings/permissions", label: "Permissions" },
-      { href: "/admin/system/telemetry", label: "Telemetry" },
+      { href: "/admin/compliance/kyc", label: "KYC cases" },
+      { href: "/admin/compliance/aml", label: "AML checks" },
     ],
   },
 ];
 
 export function AdminTopbar() {
+  const pathname = usePathname();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-canvas/90 backdrop-blur-md">
-      <div className="mx-auto flex h-12 max-w-[1400px] items-center gap-3 px-4">
-        <Link href="/admin" className="flex cursor-pointer items-center gap-2" aria-label="Admin home">
-          <span className="flex size-7 items-center justify-center rounded-tile-md bg-ink text-canvas">
+    <>
+      {/* ── KVIST Floating Desktop Sidebar Tile ────────────────────────────── */}
+      <aside className="fixed inset-y-3 left-3 z-30 hidden w-64 flex-col rounded-[28px] border border-line/70 bg-card p-4 shadow-tile lg:flex">
+        {/* Header with Monogram and LIVE badge */}
+        <div className="flex items-center justify-between px-2 pt-1 pb-4 border-b border-line/50">
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-2 font-display text-[19px] font-bold tracking-tight text-ink"
+          >
+            <span className="grid size-7 place-items-center rounded-full bg-ink text-canvas">
+              <Zap className="size-3.5" aria-hidden />
+            </span>
+            <span>Slix Ops</span>
+          </Link>
+          <span className="rounded-full bg-canvas px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-ok border border-ok/20">
+            ● LIVE
+          </span>
+        </div>
+
+        {/* Primary KVIST-style nav list with sliding active pills */}
+        <nav className="mt-4 flex-1 space-y-1 overflow-y-auto pr-1">
+          {PRIMARY_LINKS.map((link) => {
+            const active =
+              pathname === link.href ||
+              (link.href !== "/admin" && (pathname?.startsWith(link.href) ?? false));
+
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`relative isolate flex h-10 items-center gap-3 rounded-2xl px-3.5 text-[14px] font-medium transition-colors ${
+                  active
+                    ? "text-canvas"
+                    : "text-ink-soft hover:bg-canvas hover:text-ink"
+                }`}
+              >
+                {active && (
+                  <span className="absolute inset-0 -z-10 rounded-2xl bg-ink shadow-sm" />
+                )}
+                <span>{link.label}</span>
+              </Link>
+            );
+          })}
+
+          <div className="pt-4 mt-4 border-t border-line/50 space-y-3">
+            {SECONDARY_GROUPS.map((g) => (
+              <div key={g.group}>
+                <p className="px-3 text-[10px] font-mono uppercase tracking-[0.14em] text-ink-faint">
+                  {g.group}
+                </p>
+                <div className="mt-1 space-y-0.5">
+                  {g.items.map((item) => {
+                    const active = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`block rounded-xl px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                          active
+                            ? "bg-accent-soft text-accent"
+                            : "text-ink-soft hover:bg-canvas hover:text-ink"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </nav>
+
+        {/* Bottom Operator Telemetry Card */}
+        <div className="mt-auto pt-3 border-t border-line/50 space-y-2">
+          <div className="flex items-center gap-2.5 rounded-2xl bg-canvas p-2.5 border border-line/50">
+            <div className="grid size-9 shrink-0 place-items-center rounded-full bg-accent text-[12px] font-semibold text-white">
+              OP
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium text-ink">Operator Console</p>
+              <p className="truncate font-mono text-[10px] text-ink-soft">audit-logged</p>
+            </div>
+            <ThemeToggle />
+          </div>
+        </div>
+      </aside>
+
+      {/* ── Mobile Header & Slide-in Drawer ───────────────────────────────── */}
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-line bg-card/85 px-4 py-3 backdrop-blur-lg lg:hidden">
+        <Link href="/admin" className="inline-flex items-center gap-2 font-display text-[18px] font-bold text-ink">
+          <span className="grid size-7 place-items-center rounded-full bg-ink text-canvas">
             <Zap className="size-3.5" aria-hidden />
           </span>
-          <span className="font-display text-sm font-bold">Slix Ops</span>
+          <span>Slix Ops</span>
         </Link>
-        <span className="rounded-pill bg-warn-soft px-2.5 py-1 text-2xs font-semibold text-warn">
-          Zero-trust perimeter
-        </span>
-        <form action="/admin/orders" role="search" className="ms-auto">
-          <label htmlFor="admin-q" className="sr-only">
-            Search orders
-          </label>
-          <div className="relative">
-            <Search className="pointer-events-none absolute start-3 top-1/2 size-3.5 -translate-y-1/2 text-ink-faint" aria-hidden />
-            <input
-              id="admin-q"
-              name="q"
-              type="search"
-              placeholder="Order # / player ID"
-              className="h-9 w-56 cursor-text rounded-pill border border-line bg-card ps-8 pe-3 text-xs text-ink"
-            />
-          </div>
-        </form>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="grid size-10 place-items-center rounded-full border border-line bg-canvas text-ink"
+            aria-label="Open navigation"
+          >
+            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2}>
+              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
       </div>
-    </header>
+
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            className="absolute inset-0 bg-ink/25 backdrop-blur-sm"
+            onClick={() => setMobileOpen(false)}
+          />
+          <div className="tile absolute inset-y-2 left-2 flex w-[min(320px,85vw)] flex-col rounded-[28px] bg-card p-4 shadow-lift border border-line">
+            <div className="flex items-center justify-between pb-3 border-b border-line">
+              <span className="font-display text-lg font-bold text-ink">Navigation</span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="grid size-8 place-items-center rounded-full bg-canvas text-ink hover:rotate-90 transition-transform"
+              >
+                <Close className="size-4" />
+              </button>
+            </div>
+            <div className="mt-3 flex-1 overflow-y-auto space-y-1">
+              {PRIMARY_LINKS.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileOpen(false)}
+                  className={`block rounded-xl px-3.5 py-2 text-[14px] font-medium ${
+                    pathname === link.href ? "bg-ink text-canvas" : "text-ink hover:bg-canvas"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }
 
 export function AdminFooter() {
   return (
-    <footer className="border-t border-line px-4 py-4 text-center text-2xs text-ink-faint">
-      Slix Ops · internal console · every action is audit-logged
+    <footer className="px-4 py-4 text-center font-mono text-[11px] text-ink-faint lg:pl-[17.5rem]">
+      Slix Backoffice · Zero-trust perimeter · All operations signed & cryptographically journaled
     </footer>
   );
 }
 
 export function AdminNav() {
-  const pathname = usePathname();
-  const groups = NAV.map((g) => (
-    <section key={g.group}>
-      <h2 className="mb-1.5 px-2 text-2xs font-semibold tracking-widest text-ink-faint uppercase">
-        {g.group}
-      </h2>
-      <ul>
-        {g.items.map((i) => {
-          const active = pathname === i.href || (pathname?.startsWith(i.href + "/") ?? false);
-          return (
-            <li key={i.href}>
-              <Link
-                href={i.href}
-                aria-current={active ? "page" : undefined}
-                className={`flex cursor-pointer items-center gap-2 rounded-tile-md px-2.5 py-2 text-[13px] font-medium transition-colors ${
-                  active
-                    ? "bg-accent-soft text-accent"
-                    : "text-ink-soft hover:bg-card hover:text-ink"
-                }`}
-              >
-                {i.label}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  ));
-
-  return (
-    <nav
-      aria-label="Admin sections"
-      className="hidden h-max overflow-y-auto md:block md:sticky md:top-16 md:w-60 md:shrink-0"
-    >
-      <div className="space-y-4 border-e border-line pe-2 pb-8">{groups}</div>
-    </nav>
-  );
+  // Desktop navigation is now integrated seamlessly into AdminTopbar floating sidebar
+  return null;
 }
 
 export function AdminMobileNav() {
-  const groups = NAV.map((g) => (
-    <ul key={g.group} className="flex flex-wrap gap-1.5">
-      {g.items.map((i) => (
-        <li key={i.href}>
-          <Link
-            href={i.href}
-            className="block cursor-pointer rounded-pill bg-card px-3 py-2 text-xs font-medium text-ink-soft"
-          >
-            {i.label}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  ));
-  return (
-    <details className="md:hidden">
-      <summary className="mb-2 cursor-pointer rounded-pill bg-card px-4 py-2.5 text-xs font-semibold text-ink-soft shadow-tile [&::-webkit-details-marker]:hidden">
-        Admin sections
-      </summary>
-      <div className="space-y-3 rounded-tile border border-line p-3">{groups}</div>
-    </details>
-  );
+  return null;
 }

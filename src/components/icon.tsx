@@ -139,6 +139,7 @@ export const ArrowRight = (p: SVGProps<SVGSVGElement>) => <I d="M5 12h14m-6-6 6 
 export const ArrowDown = (p: SVGProps<SVGSVGElement>) => <I d="M12 5v14m-6-6 6 6 6-6" {...p} />;
 export const Check = (p: SVGProps<SVGSVGElement>) => <I d="M20 6 9 17l-5-5" {...p} />;
 export const X = (p: SVGProps<SVGSVGElement>) => <I d="M18 6 6 18M6 6l12 12" {...p} />;
+export const Close = X;
 export const Quote = (p: SVGProps<SVGSVGElement>) => (
   <I
     d="M3 21c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2H4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2 1 0 1 0 1 1v7Zm12 0c3 0 7-1 7-8V5c0-1.25-.76-2.02-2-2h-4c-1.25 0-2 .75-2 1.97V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3Z"

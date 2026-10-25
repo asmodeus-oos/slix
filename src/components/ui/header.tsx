@@ -3,9 +3,6 @@ import { Zap } from "@/components/icon";
 import { ThemeToggle } from "@/components/theme";
 import { CartBadge } from "./cart-badge";
 
-/* StoreHeader — sticky blurred bar (docs/PHASES.md Phase 0).
-   Search posts to /search (server-rendered results page, Phase 2).        */
-
 const NAV = [
   { href: "/games", label: "Games" },
   { href: "/gift-cards", label: "Gift cards" },
@@ -16,42 +13,36 @@ const NAV = [
 
 export function StoreHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-canvas/80 backdrop-blur-md">
-      {/* Trust micro-strip */}
-      <div className="border-b border-line/60">
-        <div className="mx-auto flex h-8 max-w-6xl items-center justify-center gap-2 px-4 text-2xs text-ink-faint sm:justify-between">
-          <span className="tnum hidden sm:inline">⚡ Instant delivery in under 60 seconds</span>
-          <p className="tnum">
-            24/7 support · <span className="text-ok">99.7%</span> same-minute fulfillment
-          </p>
-        </div>
-      </div>
-
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-4">
+    <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5 sm:pt-4">
+      {/* Floating Pill Navbar matching KVIST */}
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border border-line/60 bg-card/85 pl-4 pr-2 shadow-tile backdrop-blur-lg sm:pl-5 sm:pr-2.5">
+        {/* Brand Monogram */}
         <Link
           href="/"
-          className="flex shrink-0 cursor-pointer items-center gap-2 rounded-tile-md p-1"
+          className="inline-flex cursor-pointer items-center gap-2 font-display text-[20px] font-bold tracking-tight text-ink transition-transform hover:scale-[1.02] active:scale-[0.98]"
           aria-label="Slix home"
         >
-          <span className="flex size-8 items-center justify-center rounded-tile-md bg-ink text-canvas">
+          <span className="grid size-8 place-items-center rounded-full bg-ink text-canvas shadow-inner">
             <Zap className="size-4" aria-hidden />
           </span>
-          <span className="font-display text-lg font-bold tracking-tight text-ink">Slix</span>
+          <span className="hidden sm:inline">Slix</span>
         </Link>
 
+        {/* Center Navigation Pills */}
         <nav aria-label="Primary" className="ml-2 hidden items-center gap-1 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-pill px-3 py-2 text-sm font-medium text-ink-soft transition-colors duration-150 hover:bg-card hover:text-ink"
+              className="relative isolate block rounded-full px-4 py-2 text-[14px] font-medium text-ink-soft transition-colors hover:bg-ink/[0.05] hover:text-ink"
             >
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <form action="/search" role="search" className="ms-auto hidden md:block">
+        {/* Search bar pill */}
+        <form action="/search" role="search" className="hidden md:block">
           <label htmlFor="q-desktop" className="sr-only">
             Search games, gift cards and apps
           </label>
@@ -59,56 +50,56 @@ export function StoreHeader() {
             id="q-desktop"
             name="q"
             type="search"
-            placeholder="Search a game or card…"
-            className="h-11 w-52 cursor-text rounded-pill border border-line bg-card px-4 text-sm text-ink transition-[width] duration-200 ease-expo placeholder:text-ink-faint focus:w-64 xl:w-64"
+            placeholder="Search game or card…"
+            className="h-10 w-44 cursor-text rounded-full border border-line/70 bg-canvas/70 px-4 text-[13px] text-ink placeholder:text-ink-faint transition-all duration-200 ease-expo focus:w-60 focus:bg-card focus:outline-none focus:ring-2 focus:ring-ink"
           />
         </form>
 
-        <div className="ms-auto flex items-center gap-2 md:ms-0">
+        {/* Action controls */}
+        <div className="flex items-center gap-2">
           <ThemeToggle />
           <CartBadge />
           <Link
             href="/account"
-            className="h-11 cursor-pointer rounded-pill bg-ink px-4 text-sm font-medium text-canvas transition-all duration-150 hover:bg-ink/85 active:scale-[0.98]"
+            className="hidden h-11 cursor-pointer items-center justify-center rounded-full bg-card px-4 text-[14px] font-medium text-ink border border-line/80 shadow-tile transition-all duration-150 hover:bg-canvas hover:text-ink active:scale-[0.98] sm:inline-flex"
           >
-            Sign in
+            Account
           </Link>
-        </div>
 
-        {/* Mobile menu: no-JS disclosure via <details> */}
-        <details className="group relative lg:hidden">
-          <summary
-            className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-pill border border-line bg-card text-ink-soft [&::-webkit-details-marker]:hidden"
-            aria-label="Open menu"
-          >
-            <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
-              <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
-            </svg>
-          </summary>
-          <div className="absolute end-0 top-13 z-50 w-64 rounded-tile bg-card p-2 shadow-lift">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="block cursor-pointer rounded-tile-md px-3 py-2.5 text-sm font-medium text-ink hover:bg-card-muted"
-              >
-                {item.label}
-              </Link>
-            ))}
-            <form action="/search" role="search" className="border-t border-line p-2 md:hidden">
-              <label htmlFor="q-mobile" className="sr-only">
-                Search games, gift cards and apps
-              </label>
-              <input
-                id="q-mobile"
-                name="q"
-                type="search"
-                placeholder="Search…"
-                className="h-11 w-full rounded-tile-md border border-line bg-card px-3 text-sm text-ink"
-              />
-            </form>
-          </div>
-        </details>
+          {/* Mobile menu disclosure via details */}
+          <details className="group relative lg:hidden">
+            <summary
+              className="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line bg-card text-ink-soft transition-colors hover:text-ink [&::-webkit-details-marker]:hidden"
+              aria-label="Open menu"
+            >
+              <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={2} aria-hidden>
+                <path d="M4 7h16M4 12h16M4 17h16" strokeLinecap="round" />
+              </svg>
+            </summary>
+            <div className="absolute end-0 top-14 z-50 w-72 rounded-[28px] border border-line bg-card p-3 shadow-lift">
+              <div className="space-y-1">
+                {NAV.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="block cursor-pointer rounded-2xl px-4 py-2.5 font-display text-[16px] font-semibold text-ink transition-colors hover:bg-canvas"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+              <form action="/search" role="search" className="mt-2 border-t border-line/60 pt-3">
+                <input
+                  id="q-mobile"
+                  name="q"
+                  type="search"
+                  placeholder="Search games, cards…"
+                  className="h-10 w-full rounded-full border border-line bg-canvas px-4 text-sm text-ink placeholder:text-ink-faint focus:outline-none focus:ring-2 focus:ring-ink"
+                />
+              </form>
+            </div>
+          </details>
+        </div>
       </div>
     </header>
   );
