@@ -3,6 +3,10 @@
 -- everywhere, money ALWAYS integer cents (bigint) + currency char(3).
 -- Order model is RANGE-partitioned on month_id for archival trim.
 
+-- Extensions
+CREATE EXTENSION IF NOT EXISTS citext;
+CREATE EXTENSION IF NOT EXISTS pgcrypto;
+
 CREATE SCHEMA IF NOT EXISTS auth;
 CREATE SCHEMA IF NOT EXISTS catalog;
 CREATE SCHEMA IF NOT EXISTS orders;
@@ -13,8 +17,20 @@ CREATE SCHEMA IF NOT EXISTS support;
 CREATE SCHEMA IF NOT EXISTS cms;
 CREATE SCHEMA IF NOT EXISTS audit;
 
--- ── auth ─────────────────────────────────────────────────────────────────────
-CREATE TABLE auth.users (
+-- ── profiles (public schema, linked to Supabase auth.users) ───────────────────
+CREATE TABLE IF NOT EXISTS public.profiles (
+  id            uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
+  email         citext,
+  phone         text,
+  tier          text NOT NULL DEFAULT 'standard' CHECK (tier IN ('standard','verified','merchant')),
+  locale        text NOT NULL DEFAULT 'en',
+  status        text NOT NULL DEFAULT 'active' CHECK (status IN ('active','locked','closed')),
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  updated_at    timestamptz NOT NULL DEFAULT now()
+);
+
+-- ── auth (custom auth schema when running self-hosted) ────────────────────────
+CREATE TABLE IF NOT EXISTS auth.users (
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   email         citext NOT NULL UNIQUE,
   email_verified_at timestamptz,
@@ -123,7 +139,7 @@ CREATE TABLE catalog.price_rules (            -- flash deals / regional pricing
   denomination_id uuid NOT NULL REFERENCES catalog.denominations(id) ON DELETE CASCADE,
   region      text NOT NULL DEFAULT 'GLOBAL',
   price_cents bigint NOT NULL,
-  starts_at   timestamptz NOT NULL,
+  starts_at   timestamptz NOT NULL DEFAULT now(),
   ends_at     timestamptz,
   CHECK (ends_at IS NULL OR ends_at > starts_at)
 );
@@ -150,7 +166,9 @@ CREATE TABLE orders.orders (
   CONSTRAINT orders_guest_required CHECK (user_id IS NOT NULL OR guest_email IS NOT NULL)
 ) PARTITION BY RANGE (month_id);
 
-CREATE TABLE orders.orders_2601 PARTITION OF orders.orders FOR VALUES FROM (2601) TO (2602);
+CREATE TABLE IF NOT EXISTS orders.orders_default PARTITION OF orders.orders DEFAULT;
+CREATE TABLE IF NOT EXISTS orders.orders_2601 PARTITION OF orders.orders FOR VALUES FROM (2601) TO (2602);
+CREATE TABLE IF NOT EXISTS orders.orders_2610 PARTITION OF orders.orders FOR VALUES FROM (2610) TO (2611);
 CREATE INDEX orders_orders_user_ctime_idx ON orders.orders (user_id, created_at DESC);
 CREATE INDEX orders_orders_status_idx     ON orders.orders (status, created_at DESC);
 
@@ -181,7 +199,7 @@ CREATE TABLE fulfillment.vouchers (
   expires_at     timestamptz,
   state          text NOT NULL DEFAULT 'available'
       CHECK (state IN ('available','reserved','delivered','quarantined','expired','burned')),
-  reserved_by_order uuid REFERENCES orders.orders(id) DEFERRABLE INITIALLY DEFERRED,
+  reserved_by_order uuid,
   reserved_at    timestamptz,
   delivered_at   timestamptz,
   imported_batch text,
@@ -331,7 +349,7 @@ CREATE TABLE cms.coupons (
   min_total_cents bigint NOT NULL DEFAULT 0,
   max_redemptions int,
   redeemed    int NOT NULL DEFAULT 0,
-  starts_at   timestamptz NOT NULL,
+  starts_at   timestamptz NOT NULL DEFAULT now(),
   ends_at     timestamptz,
   is_active   boolean NOT NULL DEFAULT true
 );
