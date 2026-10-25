@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ── Slix Warm Bento tokens (docs/DESIGN.md) ─────────────────────────────
+   Semantic + palette tokens only. Components must never use raw hex.      */
+
+:root {
+  /* Surfaces */
+  --background: #f2efe9;
+  --card: #fbfaf7;
+  --card-muted: #f4f1ea;
+  /* Ink */
+  --foreground: #1c1b18;
+  --ink-soft: #57544c;
+  --ink-faint: #7d796f;
+  --line: #e2ddd2;
+  /* Accent + status */
+  --accent: #2f47d0;
+  --accent-foreground: #ffffff;
+  --accent-soft: #e2e6fa;
+  --ok: #23784b;
+  --ok-soft: #dcefe2;
+  --warn: #9a6512;
+  --warn-soft: #f6e8cc;
+  --danger: #b23a27;
+  --danger-soft: #fbe3dd;
+  /* Bento tile tints */
+  --sand: #ebe2d4;
+  --sage: #dbe4d3;
+  --sky: #dbe3ee;
+  --blush: #efded7;
+  --butter: #f1e7c6;
+  /* Radii & shadows */
+  --radius-tile: 1.75rem;
+  --radius-tile-md: 1rem;
+  --shadow-tile: 0 1px 0 rgba(28, 27, 24, 0.04), 0 14px 34px -20px rgba(28, 27, 24, 0.2);
+  --shadow-lift: 0 1px 0 rgba(28, 27, 24, 0.05), 0 22px 44px -20px rgba(28, 27, 24, 0.28);
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+
+.dark {
+  --background: #161511;
+  --card: #211f1b;
+  --card-muted: #2a2721;
+  --foreground: #f2efe8;
+  --ink-soft: #b7b2a6;
+  --ink-faint: #8d887c;
+  --line: #38342c;
+  --accent: #93a2ff;
+  --accent-foreground: #171a35;
+  --accent-soft: rgba(147, 162, 255, 0.14);
+  --ok: #6fca8e;
+  --ok-soft: rgba(111, 202, 142, 0.16);
+  --warn: #e5b45c;
+  --warn-soft: rgba(229, 180, 92, 0.14);
+  --danger: #ff907d;
+  --danger-soft: rgba(255, 144, 125, 0.14);
+  --sand: #292519;
+  --sage: #1f271e;
+  --sky: #1e2733;
+  --blush: #2d211c;
+  --butter: #2b2414;
+  --shadow-tile: 0 1px 0 rgba(0, 0, 0, 0.3), 0 18px 40px -22px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 1px 0 rgba(0, 0, 0, 0.3), 0 26px 52px -20px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-bricolage), var(--font-geist-sans), sans-serif;
+
+  --color-background: var(--background);
+  --color-canvas: var(--background);
+  --color-card: var(--card);
+  --color-card-muted: var(--card-muted);
+  --color-ink: var(--foreground);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-sand: var(--sand);
+  --color-sage: var(--sage);
+  --color-sky: var(--sky);
+  --color-blush: var(--blush);
+  --color-butter: var(--butter);
+
+  --radius-tile: var(--radius-tile);
+  --radius-tile-md: var(--radius-tile-md);
+  --radius-pill: 9999px;
+
+  --shadow-tile: var(--shadow-tile);
+  --shadow-lift: var(--shadow-lift);
+
+  --ease-expo: var(--ease-expo);
+
+  --text-2xs: 0.6875rem; /* 11px fine print — never essential info */
+  --text-xs: 0.75rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Focus ring: visible on every interactive element, both surfaces (WCAG 2.2) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Bento reveal on scroll */
+  @media (prefers-reduced-motion: no-preference) {
+    .bento-in {
+      animation: bento-in 0.7s var(--ease-expo) both;
+      animation-delay: calc(var(--i, 0) * 70ms);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  @keyframes bento-in {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes marquee-x {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
